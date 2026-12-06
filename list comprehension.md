@@ -55,5 +55,19 @@ Nel nostro caso:
 - elemento: record;
 - sequenza: dati_json.
 Il risultato è una lista di 60 dizionari.
-
 Pandas la trasforma in un DataFrame di 60 righe e 4 colonne.
+
+
+World Bank API
+Dati statistici in formato JSON
+requests.get()
+Risposta HTTP
+Contenuto JSON + metadati
+risposta.json()[1]
+Lista Python
+60 dizionari, uno per osservazione
+pd.DataFrame()
+DataFrame Pandas
+60 righe × 4 colonne
+Tabella PostgreSQL osservazioni
+Destinazione successiva, su Neon
