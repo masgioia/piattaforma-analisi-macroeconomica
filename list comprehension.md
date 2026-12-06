@@ -1,5 +1,6 @@
 # Trasformazione in un DataFrame
-```osservazioni = pd.DataFrame([
+```
+osservazioni = pd.DataFrame([
     {
         "country_code": record["country"]["id"],
         "indicator_code": record["indicator"]["id"],
@@ -15,7 +16,8 @@ Le passiamo una lista di dizionari, e ogni dizionario diventerà una riga della 
 
 list comprehension è una modalità compatta per costruire una lista iterando su una sequenza di elementi.
 Per ogni osservazione creiamo un nuovo dizionario con quattro campi.
-```{
+```
+{
     "country_code": record["country"]["id"],
     "indicator_code": record["indicator"]["id"],
     "year": int(record["date"]),
