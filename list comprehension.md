@@ -1,4 +1,23 @@
-# Trasformazione in un DataFrame
+# JSON e dizionari Python
+
+## Estrazione delle osservazioni dal JSON
+dati_json = risposta.json()[1]
+risposta.json()
+Il metodo json():
+1. legge il contenuto della risposta HTTP;
+2. interpreta il testo JSON;
+3. lo converte in strutture dati Python.
+In particolare, gli oggetti JSON diventano dizionari Python e gli array JSON diventano liste Python.
+Perché [1]?
+La World Bank API restituisce normalmente una risposta strutturata in due elementi:
+Il primo elemento, in posizione 0, contiene i metadati:
+- numero della pagina;
+- numero totale delle pagine;
+- numero di risultati;
+- altre informazioni.
+Il secondo elemento, in posizione 1, contiene le osservazioni vere e proprie.
+
+## Trasformazione in un DataFrame
 ```
 osservazioni = pd.DataFrame([
     {
