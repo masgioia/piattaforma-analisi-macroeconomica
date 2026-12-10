@@ -1,9 +1,10 @@
 # Documentazione del progetto
-## Piattaforma di analisi dei rischi bancari
+
+## Piattaforma di analisi macroeconomica
 
 ## 1. Panoramica
 
-Il progetto consiste nella realizzazione di una piattaforma per l'acquisizione, la gestione e l'analisi di indicatori economici relativi a quattro Paesi europei: Italia, Germania, Francia e Spagna.
+Il progetto consiste nella realizzazione di una piattaforma per l'acquisizione, la gestione e la consultazione di indicatori macroeconomici relativi a quattro Paesi europei: Italia, Germania, Francia e Spagna.
 
 L'obiettivo è sviluppare una soluzione che integri diverse tecnologie e competenze:
 
@@ -15,7 +16,7 @@ L'obiettivo è sviluppare una soluzione che integri diverse tecnologie e compete
 - realizzazione di un'applicazione web interattiva con Streamlit;
 - pubblicazione dell'applicazione online.
 
-Il progetto utilizza l'analisi degli indicatori macroeconomici come caso applicativo per sviluppare competenze nella progettazione di modelli semantici, nell'integrazione dei dati e nella realizzazione di applicazioni di Business Intelligence.
+Il progetto utilizza l'analisi di alcuni indicatori macroeconomici come caso applicativo per sviluppare competenze nella progettazione di modelli semantici, nell'integrazione dei dati e nella realizzazione di soluzioni di Business Intelligence.
 
 ## 2. Architettura generale
 
@@ -25,9 +26,9 @@ L'architettura è composta da cinque livelli principali:
 2. **Acquisizione e trasformazione:** Python e Pandas, eseguiti su Google Colab.
 3. **Database:** PostgreSQL ospitato su Neon.
 4. **Modello semantico:** Cube Cloud.
-5. **Applicazione web:** Python e Streamlit, pubblicata su Streamlit Community Cloud.
+5. **Applicazione web:** Python e Streamlit, con pubblicazione prevista su Streamlit Community Cloud.
 
-Il flusso dei dati è il seguente:
+Il flusso dei dati previsto è il seguente:
 
 ```text
 World Bank API
@@ -160,6 +161,8 @@ Il database è ospitato su **Neon**, servizio cloud basato su PostgreSQL.
 È stato creato uno schema dedicato denominato:
 
 `rischi_bancari`
+
+Il nome dello schema è un identificativo tecnico mantenuto nella configurazione esistente del database.
 
 La struttura relazionale è composta da tre tabelle:
 
@@ -294,9 +297,9 @@ La misura dell'inflazione calcola una media aritmetica semplice dei tassi nazion
 
 È stata realizzata una View denominata:
 
-`analisi_rischi_bancari`
+`analisi_macroeconomica`
 
-La View espone in un unico modello logico le dimensioni e le misure necessarie all'analisi.
+La View espone in un unico modello logico le dimensioni e le misure necessarie alla consultazione e all'analisi degli indicatori macroeconomici.
 
 Include:
 
@@ -305,7 +308,7 @@ Include:
 - le dimensioni descrittive del Cube `indicatori`;
 - le tre misure economiche definite nel modello.
 
-La View costituisce il punto di accesso principale per le interrogazioni semantiche e per la costruzione delle analisi nell'applicazione.
+La View costituisce il punto di accesso principale per le interrogazioni semantiche e per la futura integrazione con l'applicazione.
 
 ## 7. Verifica del modello semantico
 
@@ -330,11 +333,11 @@ I risultati hanno confermato la correttezza delle aggregazioni implementate e il
 
 Cube Cloud mette a disposizione le API REST per interrogare il modello semantico.
 
-L'applicazione utilizza l'endpoint:
+L'applicazione utilizzerà l'endpoint:
 
 `/cubejs-api/v1/load`
 
-Le interrogazioni specificano le misure e le dimensioni da restituire, facendo riferimento ai membri esposti dalla View `analisi_rischi_bancari`.
+Le interrogazioni specificheranno le misure e le dimensioni da restituire, facendo riferimento ai membri esposti dalla View `analisi_macroeconomica`.
 
 ### 8.2 Autenticazione
 
@@ -365,38 +368,40 @@ La risposta JSON è stata inoltre trasformata in un DataFrame Pandas, con conver
 
 L'applicazione web costituisce il livello di presentazione del progetto.
 
-È sviluppata in Python con **Streamlit** e permette di consultare gli indicatori economici attraverso un'interfaccia accessibile da browser.
+È prevista la realizzazione di un'applicazione in Python con **Streamlit**, che permetterà di consultare gli indicatori macroeconomici attraverso un'interfaccia accessibile da browser.
 
-L'applicazione utilizza Cube Cloud come livello di accesso ai dati e alle metriche, evitando di interrogare direttamente il database PostgreSQL.
+L'applicazione utilizzerà Cube Cloud come livello di accesso ai dati e alle metriche, evitando di interrogare direttamente il database PostgreSQL.
 
-### 9.2 Funzionalità
+Lo sviluppo dell'applicazione e la sua pubblicazione online costituiscono le fasi successive del progetto.
 
-L'interfaccia consente di:
+### 9.2 Funzionalità previste
 
-- consultare i principali indicatori economici;
+L'interfaccia dovrà consentire di:
+
+- consultare i principali indicatori macroeconomici;
 - visualizzare l'andamento temporale del PIL, dell'inflazione e della popolazione;
 - selezionare i Paesi da includere nell'analisi;
 - filtrare i dati per anno;
 - confrontare i risultati tra i Paesi selezionati;
 - rappresentare i risultati attraverso tabelle e grafici.
 
-Le metriche sono recuperate attraverso le API REST di Cube Cloud, in modo che le regole di calcolo siano centralizzate nel modello semantico.
+Le metriche saranno recuperate attraverso le API REST di Cube Cloud, in modo che le regole di calcolo siano centralizzate nel modello semantico.
 
 ### 9.3 Distribuzione e pubblicazione
 
-L'applicazione è pubblicata su **Streamlit Community Cloud**, collegato al repository GitHub del progetto.
+La pubblicazione dell'applicazione è prevista su **Streamlit Community Cloud**, collegato al repository GitHub del progetto.
 
-La piattaforma gestisce l'esecuzione dell'applicazione e la sua disponibilità online.
+La piattaforma gestirà l'esecuzione dell'applicazione e la sua disponibilità online.
 
-Le credenziali necessarie per accedere alle API di Cube Cloud sono configurate attraverso il sistema di Secrets della piattaforma di hosting e non sono incluse nel repository.
+Le credenziali necessarie per accedere alle API di Cube Cloud saranno configurate attraverso il sistema di Secrets della piattaforma di hosting e non saranno incluse nel repository.
 
-L'applicazione è accessibile pubblicamente tramite browser, senza richiedere agli utenti di installare software.
+L'obiettivo è rendere l'applicazione accessibile pubblicamente tramite browser, senza richiedere agli utenti di installare software.
 
 ## 10. Repository e gestione del codice
 
 Il codice e la documentazione del progetto sono organizzati in un repository GitHub pubblico:
 
-`masgioia/piattaforma-analisi-rischi-bancari`
+`masgioia/piattaforma-analisi-macroeconomica`
 
 GitHub viene utilizzato per:
 
@@ -405,7 +410,7 @@ GitHub viene utilizzato per:
 - gestire le versioni del progetto;
 - organizzare lo sviluppo attraverso branch;
 - integrare le modifiche attraverso Pull Request;
-- collegare il repository al servizio di pubblicazione dell'applicazione.
+- predisporre il collegamento al servizio di pubblicazione dell'applicazione.
 
 Il progetto utilizza Git per il controllo delle versioni, con commit descrittivi e integrazione delle modifiche nel branch principale.
 
@@ -418,7 +423,7 @@ La gestione delle credenziali è stata progettata per evitare l'inserimento di p
 Sono utilizzati sistemi di Secrets per conservare le informazioni necessarie ai collegamenti tra i diversi servizi:
 
 - Google Colab Secrets per le credenziali del database e per il token Cube utilizzato nei test;
-- Streamlit Secrets per il token necessario all'applicazione;
+- Streamlit Secrets per il token necessario alla futura applicazione;
 - configurazione protetta delle credenziali di connessione su Cube Cloud.
 
 Il token Cube viene utilizzato lato server e non deve essere esposto al browser.
@@ -440,15 +445,15 @@ Il repository GitHub contiene il codice e la documentazione, non le credenziali 
 | Cube Cloud | Progettazione ed esposizione del Semantic Layer |
 | API REST | Interfaccia per interrogare il modello semantico |
 | Streamlit | Sviluppo dell'applicazione web |
-| Streamlit Community Cloud | Hosting dell'applicazione |
+| Streamlit Community Cloud | Hosting previsto dell'applicazione |
 | Git | Controllo delle versioni |
 | GitHub | Repository e gestione dello sviluppo |
 
-## 13. Risultato finale e competenze sviluppate
+## 13. Obiettivi e competenze sviluppate
 
-Il progetto realizza una pipeline completa che parte da una fonte di dati pubblica e arriva a un'applicazione web accessibile online.
+Il progetto ha l'obiettivo di realizzare una pipeline completa che parta da una fonte di dati pubblica e arrivi a un'applicazione web accessibile online.
 
-Il risultato integra:
+Le attività già realizzate comprendono:
 
 - acquisizione di dati attraverso API esterne;
 - elaborazione e validazione con Python;
@@ -458,8 +463,14 @@ Il risultato integra:
 - definizione di dimensioni, misure e regole di aggregazione;
 - creazione di View per l'esposizione dei dati;
 - interrogazione di un modello semantico attraverso API REST;
-- integrazione tra servizi cloud;
-- sviluppo e pubblicazione di un'applicazione web;
-- gestione del codice sorgente con Git e GitHub.
+- integrazione e verifica del funzionamento dei servizi cloud.
+
+Le attività ancora da completare comprendono:
+
+- sviluppo dell'applicazione web con Streamlit;
+- realizzazione dell'interfaccia per la consultazione degli indicatori;
+- integrazione dell'applicazione con le API REST di Cube Cloud;
+- configurazione dei Secrets necessari all'esecuzione;
+- pubblicazione dell'applicazione su Streamlit Community Cloud.
 
 Il progetto costituisce una dimostrazione pratica dell'integrazione tra Data Engineering, Data Modeling, Semantic Layer e Business Intelligence, attraverso un'architettura cloud e tecnologie utilizzabili in contesti professionali.
