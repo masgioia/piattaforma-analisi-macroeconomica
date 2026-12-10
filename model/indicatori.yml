@@ -1,0 +1,26 @@
+cubes:
+  - name: indicatori
+    sql_table: rischi_bancari.indicatori
+
+    dimensions:
+      - name: indicator_code
+        sql: indicator_code
+        type: string
+        primary_key: true
+        public: true
+
+      - name: indicator_name_original
+        sql: indicator_name_original
+        type: string
+
+      - name: indicator_name_it
+        sql: indicator_name_it
+        type: string
+
+      - name: unit_of_measure
+        sql: unit_of_measure
+        type: string
+
+      - name: aggregation_rule
+        sql: aggregation_rule
+        type: string
