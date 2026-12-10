@@ -1,0 +1,28 @@
+views:
+  - name: analisi_rischi_bancari
+    title: Analisi dei rischi bancari
+    description: Modello per analizzare PIL, inflazione e popolazione di Italia, Germania, Francia e Spagna nel periodo 2020-2024.
+
+    cubes:
+      - join_path: osservazioni
+        includes:
+          - year
+          - country_code
+          - indicator_code
+          - pil_totale_usd
+          - popolazione_totale
+          - inflazione_media_semplice
+
+      - join_path: osservazioni.paesi
+        prefix: true
+        includes:
+          - country_name_it
+          - country_name_original
+
+      - join_path: osservazioni.indicatori
+        prefix: true
+        includes:
+          - indicator_name_it
+          - indicator_name_original
+          - unit_of_measure
+          - aggregation_rule
