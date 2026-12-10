@@ -1,6 +1,6 @@
 views:
-  - name: analisi_rischi_bancari
-    title: Analisi dei rischi bancari
+  - name: analisi_macroeconomica
+    title: Analisi macroeconomica
     description: Modello per analizzare PIL, inflazione e popolazione di Italia, Germania, Francia e Spagna nel periodo 2020-2024.
 
     cubes:
