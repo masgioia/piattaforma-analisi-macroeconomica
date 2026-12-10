@@ -1,0 +1,18 @@
+cubes:
+  - name: paesi
+    sql_table: rischi_bancari.paesi
+
+    dimensions:
+      - name: country_code
+        sql: country_code
+        type: string
+        primary_key: true
+        public: true
+
+      - name: country_name_original
+        sql: country_name_original
+        type: string
+
+      - name: country_name_it
+        sql: country_name_it
+        type: string
