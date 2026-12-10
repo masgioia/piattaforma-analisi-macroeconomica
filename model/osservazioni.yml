@@ -1,0 +1,57 @@
+cubes:
+  - name: osservazioni
+    sql_table: rischi_bancari.osservazioni
+    data_source: default
+
+    dimensions:
+      - name: country_code
+        sql: country_code
+        type: string
+        primary_key: true
+        public: true
+
+      - name: indicator_code
+        sql: indicator_code
+        type: string
+        primary_key: true
+        public: true
+
+      - name: year
+        sql: year
+        type: number
+        primary_key: true
+        public: true
+        
+    joins:
+      - name: paesi
+        relationship: many_to_one
+        sql: "{CUBE}.country_code = {paesi}.country_code"
+      - name: indicatori
+        relationship: many_to_one
+        sql: "{CUBE}.indicator_code = {indicatori}.indicator_code"
+    
+    measures:
+      - name: pil_totale_usd
+        title: PIL totale (USD)
+        description: Somma del PIL dei Paesi selezionati nello stesso anno.
+        sql: value
+        type: sum
+        filters:
+          - sql: "{CUBE}.indicator_code = 'NY.GDP.MKTP.CD'"
+
+      - name: popolazione_totale
+        title: Popolazione totale
+        description: Somma della popolazione dei Paesi selezionati nello stesso anno.
+        sql: value
+        type: sum
+        filters:
+          - sql: "{CUBE}.indicator_code = 'SP.POP.TOTL'"
+
+      - name: inflazione_media_semplice
+        title: Inflazione media semplice (%)
+        description: Media aritmetica dei tassi di inflazione dei Paesi selezionati.
+        sql: value
+        type: avg
+        filters:
+          - sql: "{CUBE}.indicator_code = 'FP.CPI.TOTL.ZG'"
+
