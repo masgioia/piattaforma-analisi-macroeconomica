@@ -26,9 +26,9 @@ L'architettura è composta da cinque livelli principali:
 2. **Acquisizione e trasformazione:** Python e Pandas, eseguiti su Google Colab.
 3. **Database:** PostgreSQL ospitato su Neon.
 4. **Modello semantico:** Cube Cloud.
-5. **Applicazione web:** Python e Streamlit, con pubblicazione prevista su Streamlit Community Cloud.
+5. **Applicazione web:** Python e Streamlit, pubblicata su Streamlit Community Cloud.
 
-Il flusso dei dati previsto è il seguente:
+Il flusso dei dati realizzato è il seguente:
 
 ```text
 World Bank API
@@ -337,7 +337,7 @@ L'applicazione utilizzerà l'endpoint:
 
 `/cubejs-api/v1/load`
 
-Le interrogazioni specificheranno le misure e le dimensioni da restituire, facendo riferimento ai membri esposti dalla View `analisi_macroeconomica`.
+L'applicazione Streamlit interroga l'endpoint `/load` specificando le misure e le dimensioni da restituire e i filtri selezionati dall'utente. Le interrogazioni fanno riferimento ai membri esposti dalla View `analisi_macroeconomica`.
 
 ### 8.2 Autenticazione
 
@@ -349,14 +349,14 @@ Non viene inserito nel repository GitHub né esposto nel codice eseguito dal bro
 
 ### 8.3 Verifica dell'integrazione
 
-L'integrazione è stata verificata attraverso richieste HTTP eseguite in Python su Google Colab.
+L'integrazione è stata verificata inizialmente attraverso richieste HTTP eseguite in Python su Google Colab e successivamente nell'applicazione Streamlit pubblicata.
 
 Sono stati testati:
 
 - l'endpoint `/meta`, per consultare i membri esposti dal modello semantico;
 - l'endpoint `/load`, per interrogare le misure e recuperare i risultati.
 
-Una prima interrogazione ha recuperato il PIL totale dei quattro Paesi per ciascun anno dal 2020 al 2024.
+Le richieste all'API `/load` recuperano i dati in base alla misura selezionata e ai filtri applicati nell'interfaccia. Sono stati verificati il recupero dei dati e il funzionamento dei filtri per Paese e intervallo temporale.
 
 I risultati restituiti dalle API sono stati confrontati con quelli ottenuti in Cube Cloud Workbooks e sono risultati coerenti.
 
@@ -366,36 +366,31 @@ La risposta JSON è stata inoltre trasformata in un DataFrame Pandas, con conver
 
 ### 9.1 Obiettivo
 
-L'applicazione web costituisce il livello di presentazione del progetto.
+L'applicazione web costituisce il livello di presentazione del progetto. È sviluppata in Python con **Streamlit** e consente di consultare gli indicatori macroeconomici attraverso un'interfaccia accessibile da browser.
 
-È prevista la realizzazione di un'applicazione in Python con **Streamlit**, che permetterà di consultare gli indicatori macroeconomici attraverso un'interfaccia accessibile da browser.
+L'applicazione utilizza Cube Cloud come livello di accesso ai dati e alle metriche, senza interrogare direttamente il database PostgreSQL.
 
-L'applicazione utilizzerà Cube Cloud come livello di accesso ai dati e alle metriche, evitando di interrogare direttamente il database PostgreSQL.
+### 9.2 Funzionalità realizzate
 
-Lo sviluppo dell'applicazione e la sua pubblicazione online costituiscono le fasi successive del progetto.
+L'interfaccia consente all'utente di:
 
-### 9.2 Funzionalità previste
+- selezionare uno dei quattro Paesi: Italia, Germania, Francia o Spagna;
+- selezionare l'indicatore da consultare: PIL, inflazione o popolazione;
+- impostare l'anno iniziale e l'anno finale dell'intervallo temporale;
+- visualizzare i risultati in una tabella;
+- consultare i valori con intestazioni in italiano e formati numerici coerenti con l'indicatore selezionato.
 
-L'interfaccia dovrà consentire di:
-
-- consultare i principali indicatori macroeconomici;
-- visualizzare l'andamento temporale del PIL, dell'inflazione e della popolazione;
-- selezionare i Paesi da includere nell'analisi;
-- filtrare i dati per anno;
-- confrontare i risultati tra i Paesi selezionati;
-- rappresentare i risultati attraverso tabelle e grafici.
-
-Le metriche saranno recuperate attraverso le API REST di Cube Cloud, in modo che le regole di calcolo siano centralizzate nel modello semantico.
+I dati sono recuperati attraverso le API REST di Cube Cloud. Le regole di calcolo sono centralizzate nel modello semantico e l'applicazione gestisce la selezione dei filtri, la preparazione e la presentazione dei risultati.
 
 ### 9.3 Distribuzione e pubblicazione
 
-La pubblicazione dell'applicazione è prevista su **Streamlit Community Cloud**, collegato al repository GitHub del progetto.
+L'applicazione è pubblicata su **Streamlit Community Cloud**, collegato al repository GitHub del progetto, ed è accessibile pubblicamente tramite browser:
 
-La piattaforma gestirà l'esecuzione dell'applicazione e la sua disponibilità online.
+https://piattaforma-macroeconomica.streamlit.app
 
-Le credenziali necessarie per accedere alle API di Cube Cloud saranno configurate attraverso il sistema di Secrets della piattaforma di hosting e non saranno incluse nel repository.
+La piattaforma gestisce l'esecuzione dell'applicazione e la sua disponibilità online. Il token necessario per accedere alle API di Cube Cloud è configurato attraverso il sistema di Secrets di Streamlit Community Cloud e non è incluso nel repository.
 
-L'obiettivo è rendere l'applicazione accessibile pubblicamente tramite browser, senza richiedere agli utenti di installare software.
+L'applicazione può essere consultata senza installare software sul computer dell'utente.
 
 ## 10. Repository e gestione del codice
 
@@ -422,8 +417,8 @@ La gestione delle credenziali è stata progettata per evitare l'inserimento di p
 
 Sono utilizzati sistemi di Secrets per conservare le informazioni necessarie ai collegamenti tra i diversi servizi:
 
-- Google Colab Secrets per le credenziali del database e per il token Cube utilizzato nei test;
-- Streamlit Secrets per il token necessario alla futura applicazione;
+- Google Colab Secrets per le credenziali del database e per il token Cube utilizzato durante i test;
+- Streamlit Community Cloud Secrets per il token utilizzato dall'applicazione pubblicata;
 - configurazione protetta delle credenziali di connessione su Cube Cloud.
 
 Il token Cube viene utilizzato lato server e non deve essere esposto al browser.
@@ -445,13 +440,13 @@ Il repository GitHub contiene il codice e la documentazione, non le credenziali 
 | Cube Cloud | Progettazione ed esposizione del Semantic Layer |
 | API REST | Interfaccia per interrogare il modello semantico |
 | Streamlit | Sviluppo dell'applicazione web |
-| Streamlit Community Cloud | Hosting previsto dell'applicazione |
+| Streamlit Community Cloud | Hosting dell'applicazione web pubblicata |
 | Git | Controllo delle versioni |
 | GitHub | Repository e gestione dello sviluppo |
 
 ## 13. Obiettivi e competenze sviluppate
 
-Il progetto ha l'obiettivo di realizzare una pipeline completa che parta da una fonte di dati pubblica e arrivi a un'applicazione web accessibile online.
+Il progetto ha realizzato una pipeline completa che parte da una fonte di dati pubblica e arriva a un'applicazione web accessibile online.
 
 Le attività già realizzate comprendono:
 
@@ -465,12 +460,6 @@ Le attività già realizzate comprendono:
 - interrogazione di un modello semantico attraverso API REST;
 - integrazione e verifica del funzionamento dei servizi cloud.
 
-Le attività ancora da completare comprendono:
-
-- sviluppo dell'applicazione web con Streamlit;
-- realizzazione dell'interfaccia per la consultazione degli indicatori;
-- integrazione dell'applicazione con le API REST di Cube Cloud;
-- configurazione dei Secrets necessari all'esecuzione;
-- pubblicazione dell'applicazione su Streamlit Community Cloud.
+Le attività previste per la realizzazione della piattaforma sono state completate: l'applicazione Streamlit è integrata con le API REST di Cube Cloud, i Secrets necessari sono configurati e la dashboard è pubblicata su Streamlit Community Cloud.
 
 Il progetto costituisce una dimostrazione pratica dell'integrazione tra Data Engineering, Data Modeling, Semantic Layer e Business Intelligence, attraverso un'architettura cloud e tecnologie utilizzabili in contesti professionali.
