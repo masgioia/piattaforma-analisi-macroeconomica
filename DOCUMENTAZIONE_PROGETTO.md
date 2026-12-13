@@ -308,7 +308,7 @@ Include:
 - le dimensioni descrittive del Cube `indicatori`;
 - le tre misure economiche definite nel modello.
 
-La View costituisce il punto di accesso principale per le interrogazioni semantiche e per la futura integrazione con l'applicazione.
+La View costituisce il punto di accesso principale per le interrogazioni semantiche effettuate dall'applicazione Streamlit.
 
 ## 7. Verifica del modello semantico
 
@@ -333,7 +333,7 @@ I risultati hanno confermato la correttezza delle aggregazioni implementate e il
 
 Cube Cloud mette a disposizione le API REST per interrogare il modello semantico.
 
-L'applicazione utilizzerà l'endpoint:
+L'applicazione utilizza l'endpoint:
 
 `/cubejs-api/v1/load`
 
@@ -405,7 +405,7 @@ GitHub viene utilizzato per:
 - gestire le versioni del progetto;
 - organizzare lo sviluppo attraverso branch;
 - integrare le modifiche attraverso Pull Request;
-- predisporre il collegamento al servizio di pubblicazione dell'applicazione.
+- mantenere il collegamento al servizio di pubblicazione dell'applicazione.
 
 Il progetto utilizza Git per il controllo delle versioni, con commit descrittivi e integrazione delle modifiche nel branch principale.
 
