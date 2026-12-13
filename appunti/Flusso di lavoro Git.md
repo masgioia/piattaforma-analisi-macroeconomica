@@ -18,6 +18,25 @@
 - Pull Request e Merge: operazioni effettuate su GitHub.
 - `git pull`: trasferisce le modifiche dal remoto al locale (`fetch` + `merge`).
 
+## Il parametro -u
+Il parametro -u dice a Git:
+«Ricorda che il branch remoto corrispondente al mio branch locale è questo».
+Facciamo un esempio concreto.
+Hai creato in locale il branch sviluppo-dashboard. Vuoi pubblicarlo su GitHub.
+Esegui:
+git push -u origin sviluppo-dashboard
+Git compie due operazioni:
+1. Pubblica sviluppo-dashboard su GitHub.
+2. Memorizza che il branch locale sviluppo-dashboard è collegato al branch remoto origin/sviluppo-dashboard.
+Perché è utile questo collegamento?
+Immagina di non usare -u.
+Ogni volta che vuoi pubblicare le modifiche, devi specificare:
+git push origin sviluppo-dashboard
+Con -u, invece, Git ha già memorizzato la destinazione. Puoi scrivere semplicemente:
+git push
+E per scaricare le modifiche:
+git pull
+
 ## Perché origin main e origin/main rappresentano due cose diverse nella sintassi di Git.
 1. origin e main separati
 Nel comando:
