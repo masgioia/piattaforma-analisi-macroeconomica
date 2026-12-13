@@ -140,3 +140,28 @@ try:
 except requests.exceptions.RequestException as errore:
     st.error(f"Errore nella richiesta a Cube Cloud: {errore}")
 
+
+st.divider()
+
+st.subheader("Fonte e metodologia")
+
+st.markdown("""
+**Fonte dei dati:** [Banca Mondiale (World Bank)](https://data.worldbank.org/),
+database *World Development Indicators (WDI)*.
+
+**Indicatori utilizzati:**
+- PIL (USD correnti): `NY.GDP.MKTP.CD`
+- Inflazione annua (%): `FP.CPI.TOTL.ZG`
+- Popolazione: `SP.POP.TOTL`
+
+**Periodo di riferimento:** 2020–2024.
+
+**Licenza:** [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
+
+La Banca Mondiale non approva né avalla questa applicazione o le elaborazioni presentate.
+""")
+
+
+
+
+
