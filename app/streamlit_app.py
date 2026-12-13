@@ -20,8 +20,6 @@ st.write(
     "Francia e Spagna."
 )
 
-st.info("Dashboard in fase di sviluppo.")
-
 st.sidebar.header("Filtri")
 
 paese = st.sidebar.selectbox(
