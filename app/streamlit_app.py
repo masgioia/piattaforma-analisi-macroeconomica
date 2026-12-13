@@ -2,6 +2,7 @@ import streamlit as st
 import os
 import requests
 import json
+import pandas as pd
 
 CUBE_API_URL = "https://youngest-sole.aws-eu-central-1.cubecloudapp.dev/cubejs-api/v1"
 CUBE_API_TOKEN = os.environ.get("CUBE_API_TOKEN")
@@ -49,9 +50,15 @@ indicatore = st.sidebar.selectbox(
 
 st.write(f"Indicatore selezionato: {indicatore}")
 
+misure = {
+    "PIL": "analisi_macroeconomica.pil_totale_usd",
+    "Inflazione": "analisi_macroeconomica.inflazione_media_semplice",
+    "Popolazione": "analisi_macroeconomica.popolazione_totale"
+}
+
 query = {
     "measures": [
-        "analisi_macroeconomica.pil_totale_usd"
+        misure[indicatore]
     ],
     "dimensions": [
         "analisi_macroeconomica.year",
@@ -88,8 +95,47 @@ try:
     risposta.raise_for_status()
     dati = risposta.json()
 
-    st.subheader("PIL per Paese e anno")
-    st.dataframe(dati["data"])
+    st.subheader(f"{indicatore} per Paese e anno")
+
+    df = pd.DataFrame(dati["data"])
+
+    colonne = {
+        "analisi_macroeconomica.year": "Anno",
+        "analisi_macroeconomica.paesi_country_name_it": "Paese",
+        "analisi_macroeconomica.pil_totale_usd": "PIL (USD)",
+        "analisi_macroeconomica.inflazione_media_semplice": "Inflazione (%)",
+        "analisi_macroeconomica.popolazione_totale": "Popolazione"
+        }
+
+    df = df.rename(columns=colonne)
+
+    colonne_numeriche = [
+    "PIL (USD)",
+    "Inflazione (%)",
+    "Popolazione"
+    ]
+
+    for colonna in colonne_numeriche:
+        if colonna in df.columns:
+            df[colonna] = pd.to_numeric(df[colonna])
+
+    formati = {
+    "PIL (USD)": "{:,.0f}",
+    "Inflazione (%)": "{:.2f}%",
+    "Popolazione": "{:,.0f}"
+    }
+
+    colonna_valore = {
+        "PIL": "PIL (USD)",
+        "Inflazione": "Inflazione (%)",
+        "Popolazione": "Popolazione"
+    }
+
+    st.dataframe(
+        df.style.format({
+            colonna_valore[indicatore]: formati[colonna_valore[indicatore]]
+        })
+    )
 
 except requests.exceptions.RequestException as errore:
     st.error(f"Errore nella richiesta a Cube Cloud: {errore}")
