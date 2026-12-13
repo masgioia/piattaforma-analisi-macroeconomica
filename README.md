@@ -1,3 +1,9 @@
+# Piattaforma di analisi macroeconomica
+
+Applicazione web per consultare gli indicatori macroeconomici di Italia, Germania, Francia e Spagna nel periodo 2020–2024.
+
+**[Apri la dashboard](https://piattaforma-macroeconomica.streamlit.app)**
+
 ### Architettura e gestione dei dati
 
 Il progetto utilizza **PostgreSQL su Neon** come database e **Cube Cloud** per la progettazione e l'esposizione del modello semantico (*Semantic Layer*).
@@ -12,8 +18,8 @@ Il modello semantico è sviluppato con Cube Cloud e comprende dimensioni, misure
 
 ### Applicazione web
 
-L'applicazione web è sviluppata in **Python con Streamlit** e consente di consultare e analizzare interattivamente gli indicatori economici attraverso il Semantic Layer di Cube Cloud.
+L'applicazione web è sviluppata in **Python con Streamlit** e consente di consultare gli indicatori economici attraverso il Semantic Layer di Cube Cloud.
 
-L'interfaccia offre visualizzazioni dei principali indicatori, grafici temporali e filtri per Paese e anno.
+L'interfaccia presenta i dati in una tabella interattiva e offre filtri per Paese, indicatore e intervallo temporale.
 
 L'applicazione è pubblicata su **Streamlit Community Cloud** ed è accessibile pubblicamente tramite browser.
