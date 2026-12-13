@@ -21,7 +21,7 @@ Il secondo elemento, in posizione 1, contiene le osservazioni vere e proprie.
 ```
 osservazioni = pd.DataFrame([
     {
-        "country_code": record["country"]["id"],
+        "country_code": record["countryiso3code"],
         "indicator_code": record["indicator"]["id"],
         "year": int(record["date"]),
         "value": record["value"]
@@ -37,7 +37,7 @@ list comprehension è una modalità compatta per costruire una lista iterando su
 Per ogni osservazione creiamo un nuovo dizionario con quattro campi.
 ```
 {
-    "country_code": record["country"]["id"],
+    "country_code": record["countryiso3code"],
     "indicator_code": record["indicator"]["id"],
     "year": int(record["date"]),
     "value": record["value"]
